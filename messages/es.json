@@ -1,0 +1,250 @@
+{
+  "Metadata": {
+    "title": "Santiago Grajales Franco — Desarrollador Full Stack",
+    "description": "Portafolio de Santiago Grajales Franco, desarrollador full stack en Medellín, Colombia. Proyectos web y móviles, backend y frontend.",
+    "jobTitle": "Desarrollador Full Stack",
+    "ogImageAlt": "Santiago Grajales Franco — Desarrollador Full Stack en Medellín, Colombia"
+  },
+  "Common": {
+    "learning": "Aprendiendo",
+    "todo": "[TODO]",
+    "theme": {
+      "label": "Tema",
+      "light": "Tema claro",
+      "dark": "Tema oscuro",
+      "system": "Tema del sistema"
+    },
+    "language": {
+      "label": "Idioma",
+      "short": {
+        "es": "ES",
+        "en": "EN"
+      }
+    },
+    "actions": {
+      "projects": "Ver proyectos",
+      "contact": "Contactar",
+      "backToTop": "Volver arriba"
+    },
+    "menu": {
+      "label": "Menú de navegación",
+      "open": "Abrir menú",
+      "close": "Cerrar menú"
+    },
+    "externalLink": "Se abre en una pestaña nueva"
+  },
+  "Nav": {
+    "home": "Inicio",
+    "about": "Sobre mí",
+    "skills": "Habilidades",
+    "projects": "Proyectos",
+    "experience": "Trayectoria",
+    "contact": "Contacto",
+    "skipToContent": "Saltar al contenido"
+  },
+  "Hero": {
+    "eyebrow": "Portafolio",
+    "status": {
+      "available": "Disponible para oportunidades",
+      "open": "Abierto a proyectos",
+      "unavailable": "No disponible por ahora"
+    },
+    "rolesLabel": "Áreas de trabajo",
+    "roles": {
+      "fullstack": "Desarrollador Full Stack",
+      "backend": "Backend con Python y Node",
+      "apps": "Apps web y móviles"
+    },
+    "intro": "Construyo aplicaciones web y móviles de principio a fin. Me enfoco en backends claros, interfaces cuidadas y código que otras personas puedan mantener.",
+    "terminal": {
+      "file": "perfil.ts",
+      "label": "Resumen del perfil en TypeScript"
+    },
+    "scroll": "Desplázate"
+  },
+  "About": {
+    "eyebrow": "Sobre mí",
+    "title": "Desarrollo con criterio y atención al detalle.",
+    "paragraphs": [
+      "Soy Santiago Grajales Franco, desarrollador full stack en Medellín. Estudio Análisis y Desarrollo de Software en el SENA y he construido proyectos web y móviles completos, desde el backend hasta la interfaz.",
+      "Me interesa el backend: ordenar la lógica, cuidar la estructura y entender el problema antes de escribir código. También disfruto la parte visual, porque una buena interfaz es parte de que el software funcione.",
+      "También he trabajado en atención al cliente, control de calidad y logística. Esa experiencia me enseñó disciplina, atención al detalle y a comunicarme con personas reales."
+    ],
+    "facts": {
+      "location": "Ubicación",
+      "locationValue": "Medellín, Colombia",
+      "education": "Formación",
+      "educationValue": "Tecnólogo en Análisis y Desarrollo de Software, SENA",
+      "languages": "Idiomas",
+      "languagesValue": "Español (nativo) · Inglés [TODO]",
+      "focus": "Enfoque",
+      "focusValue": "Backend, lógica de negocio y apps web y móviles"
+    },
+    "approach": {
+      "title": "Mi enfoque de trabajo",
+      "items": [
+        {
+          "title": "Entender antes de construir",
+          "description": "Primero entiendo el problema y los datos; después elijo la herramienta."
+        },
+        {
+          "title": "Claridad sobre complejidad",
+          "description": "Prefiero soluciones simples, legibles y fáciles de mantener."
+        },
+        {
+          "title": "Detalle en la entrega",
+          "description": "Cuido los estados, los errores y lo que el usuario ve al final."
+        }
+      ]
+    }
+  },
+  "Skills": {
+    "eyebrow": "Habilidades",
+    "title": "Herramientas con las que trabajo",
+    "description": "Tecnologías que uso para construir y desplegar aplicaciones. Las que estoy aprendiendo van marcadas con una insignia, sin porcentajes.",
+    "groups": {
+      "backend": "Backend",
+      "databases": "Bases de datos",
+      "frontend": "Frontend",
+      "deployment": "Despliegue",
+      "learning": "Aprendiendo"
+    }
+  },
+  "Projects": {
+    "eyebrow": "Proyectos",
+    "title": "Proyectos destacados",
+    "description": "Una selección de lo que he construido. Cada proyecto incluye el contexto, mi rol y las tecnologías usadas.",
+    "versionsLabel": "Versiones del proyecto",
+    "roleLabel": "Mi rol",
+    "stackLabel": "Stack",
+    "linksLabel": "Enlaces",
+    "repo": "Repositorio",
+    "demo": "Demo",
+    "featured": "Proyecto destacado",
+    "pendingLink": "Enlace pendiente",
+    "mockupNotice": "Los mockups son visuales de referencia; las capturas reales están pendientes.",
+    "items": {
+      "cuidarte": {
+        "tagline": "Cuidadores certificados y suministros médicos en un solo lugar.",
+        "summary": "CuidArte es una plataforma para buscar cuidadores certificados de adultos mayores y comprar suministros médicos. Se desarrolló en tres versiones: dos web y una móvil.",
+        "versions": {
+          "node": {
+            "tab": "Node.js + Express",
+            "description": "Primera versión web. Me encargué del backend con Node.js y Express, y del frontend con HTML, CSS y JavaScript.",
+            "role": "Backend y frontend",
+            "highlights": [
+              "Búsqueda de cuidadores certificados",
+              "Compra de suministros médicos"
+            ],
+            "imageAlt": "Mockup de la versión web de CuidArte construida con Node.js y Express"
+          },
+          "django": {
+            "tab": "Django",
+            "description": "Segunda versión web, reconstruida con Django y Python. Backend y vistas con HTML, CSS y JavaScript.",
+            "role": "Backend y frontend",
+            "highlights": [
+              "Segunda implementación web",
+              "Backend con Django y Python"
+            ],
+            "imageAlt": "Mockup de la versión web de CuidArte construida con Django"
+          },
+          "flutter": {
+            "tab": "Flutter",
+            "description": "Tercera versión, ahora móvil, construida con Flutter. Trabajé el backend y adapté la interfaz a pantallas pequeñas.",
+            "role": "Backend e interfaz móvil",
+            "highlights": [
+              "Versión móvil de la plataforma",
+              "Interfaz adaptada a pantallas pequeñas"
+            ],
+            "imageAlt": "Mockup de la versión móvil de CuidArte construida con Flutter"
+          }
+        }
+      }
+    }
+  },
+  "Experience": {
+    "eyebrow": "Trayectoria",
+    "title": "Formación y experiencia",
+    "description": "Mi recorrido entre el software y el trabajo operativo. Ambos me han aportado disciplina, detalle y trato con personas.",
+    "timelineLabel": "Línea de tiempo de formación y experiencia",
+    "groups": {
+      "education": "Formación",
+      "work": "Experiencia laboral"
+    },
+    "companyLabel": "Empresa",
+    "tagsLabel": "Aptitudes",
+    "items": {
+      "practices": {
+        "role": "Prácticas profesionales",
+        "description": "Prácticas de la etapa productiva del programa.",
+        "tags": ["Prácticas", "Etapa productiva"]
+      },
+      "sena": {
+        "role": "Tecnólogo en Análisis y Desarrollo de Software",
+        "description": "Formación tecnológica en análisis, diseño y desarrollo de software.",
+        "tags": ["SENA", "Formación tecnológica"]
+      },
+      "clothing": {
+        "role": "Control de calidad y logística",
+        "description": "Revisión y acabado final de prendas antes del empaquetado y sellado. También hice entregas de última milla en moto a clientes y a producción, con respuesta rápida.",
+        "tags": ["Control de calidad", "Atención al detalle", "Última milla"]
+      },
+      "mattress": {
+        "role": "Asistente operativo y de ventas",
+        "description": "Apertura y preparación del punto de venta, atención y asesoría al cliente hasta la compra, control de inventario de colchones, bases y esqueletos por medida y tipo, y apoyo operativo según necesidad.",
+        "tags": ["Ventas", "Inventario", "Atención al cliente"]
+      }
+    }
+  },
+  "Contact": {
+    "eyebrow": "Contacto",
+    "title": "Hablemos",
+    "description": "¿Tienes un proyecto, una vacante o una pregunta? Escríbeme y lo reviso.",
+    "form": {
+      "title": "Envíame un mensaje",
+      "name": "Nombre",
+      "namePlaceholder": "Tu nombre",
+      "email": "Correo",
+      "emailPlaceholder": "tu@correo.com",
+      "message": "Mensaje",
+      "messagePlaceholder": "Cuéntame qué tienes en mente…",
+      "submit": "Enviar mensaje",
+      "sending": "Enviando…",
+      "success": "Mensaje enviado. Gracias por escribirme.",
+      "error": "No se pudo enviar. Intenta de nuevo o escríbeme por correo.",
+      "rateLimited": "Demasiados intentos. Espera un minuto e intenta de nuevo.",
+      "required": "Obligatorio",
+      "honeypotLabel": "No completar este campo",
+      "validation": {
+        "nameRequired": "Escribe tu nombre.",
+        "nameTooLong": "El nombre es demasiado largo.",
+        "emailRequired": "Escribe tu correo.",
+        "emailInvalid": "Escribe un correo válido.",
+        "messageRequired": "Escribe un mensaje.",
+        "messageTooShort": "El mensaje debe tener al menos 10 caracteres.",
+        "messageTooLong": "El mensaje es demasiado largo."
+      }
+    },
+    "direct": {
+      "title": "Escríbeme directo",
+      "copyEmail": "Copiar correo",
+      "copied": "Correo copiado",
+      "copyError": "No se pudo copiar"
+    },
+    "privacy": "Tus datos solo se usan para responderte."
+  },
+  "Social": {
+    "github": "GitHub",
+    "gitlab": "GitLab",
+    "email": "Correo"
+  },
+  "Footer": {
+    "rights": "Todos los derechos reservados.",
+    "builtWith": "Construido con Next.js y Tailwind CSS."
+  },
+  "NotFound": {
+    "title": "Página no encontrada",
+    "description": "La página que buscas no existe o cambió de lugar.",
+    "backHome": "Volver al inicio"
+  }
+}
