@@ -15,7 +15,7 @@ Una sola página con secciones ancladas, tema claro/oscuro/sistema, proyecto des
 | i18n | next-intl 4 con rutas `/es` y `/en` |
 | Tema | next-themes 0.4 (claro / oscuro / sistema, sin flash) |
 | Animación | Motion 14 con `LazyMotion` y respeto a `prefers-reduced-motion` |
-| Formulario | zod 4 + Route Handler + Resend 6 |
+| Formulario | zod 4 + Route Handler + nodemailer (Gmail SMTP) |
 | Iconos | lucide-react + react-icons (solo marcas tecnológicas) |
 | Fuentes | Sora (títulos), Inter (cuerpo), JetBrains Mono (detalles) |
 
@@ -51,9 +51,10 @@ Copia `.env.example` a `.env.local`. **Nunca subas `.env.local`.**
 
 | Variable | Requerida | Uso |
 |---|---|---|
-| `RESEND_API_KEY` | Sí, para enviar correos | API key de Resend. Secreta. |
+| `SMTP_HOST` / `SMTP_PORT` | Sí, para enviar correos | Servidor SMTP. Con Gmail: `smtp.gmail.com` y `465`. |
+| `SMTP_USER` / `SMTP_PASSWORD` | Sí, para enviar correos | Cuenta de Gmail y contraseña de aplicación (16 caracteres). |
 | `CONTACT_TO_EMAIL` | Sí, para enviar correos | Correo que recibe los mensajes del formulario. |
-| `CONTACT_FROM_EMAIL` | Sí, para enviar correos | Remitente verificado en Resend. |
+| `CONTACT_FROM_EMAIL` | Sí, para enviar correos | Remitente visible. Con Gmail debe coincidir con `SMTP_USER`. |
 | `NEXT_PUBLIC_SITE_URL` | Recomendada en producción | URL absoluta del sitio para canonical, hreflang, sitemap, robots, JSON-LD y OG. |
 
 `NEXT_PUBLIC_SITE_URL` es pública (no es un secreto). Si no se define, la app usa `VERCEL_PROJECT_PRODUCTION_URL` en Vercel y `http://localhost:3000` en local. Para producción usa el dominio final, por ejemplo `https://tu-dominio.com`.
@@ -119,7 +120,7 @@ Copia `.env.example` a `.env.local`. **Nunca subas `.env.local`.**
 | Imagen Open Graph | `src/app/[locale]/opengraph-image.tsx` |
 | Sitemap y robots | `src/app/sitemap.ts`, `src/app/robots.ts` |
 | Validación del formulario | `src/lib/contact-schema.ts` |
-| Envío con Resend | `src/app/api/contact/route.ts` |
+| Envío por SMTP (Gmail) | `src/app/api/contact/route.ts` |
 | Límite de frecuencia | `src/lib/rate-limit.ts` |
 | URL absoluta del sitio | `NEXT_PUBLIC_SITE_URL` en `.env.local` |
 
@@ -136,42 +137,45 @@ Puntos importantes:
 - `About.paragraphs`, `About.approach.items`, `Projects.items.<id>.versions.<version>.highlights` y `Experience.items.<id>.tags` son arrays; se leen con `t.raw(...)`.
 - Cada clave debe existir en **ambos** archivos. Si agregas una clave en `es.json`, agrégala en `en.json`.
 - El inglés está escrito en un nivel B1, simple y directo.
-- `About.facts.languagesValue` contiene el nivel de inglés como `[TODO]`; cámbialo cuando lo definas.
+- `About.facts.languagesValue` contiene el nivel de inglés (B1).
 - No pongas texto visible directamente en los componentes; usa `messages`.
 
-## Contacto y Resend
+## Contacto y correo
 
 El formulario envía un POST a `src/app/api/contact/route.ts` con:
 
 1. **Validación zod** en cliente y servidor (`src/lib/contact-schema.ts`).
 2. **Honeypot** invisible (`website`); si se rellena, responde `200` sin enviar.
 3. **Rate limit** simple por IP: 3 intentos por minuto (`src/lib/rate-limit.ts`).
-4. **Resend** con `RESEND_API_KEY`, `CONTACT_TO_EMAIL` y `CONTACT_FROM_EMAIL`.
+4. **Envío por SMTP** con `nodemailer` (Gmail por defecto), usando `SMTP_*`, `CONTACT_TO_EMAIL` y `CONTACT_FROM_EMAIL`.
 
-### Configurar Resend
+### Configurar Gmail SMTP
 
-1. Crea una cuenta en [resend.com](https://resend.com).
-2. Crea una API key con permiso de envío en [resend.com/api-keys](https://resend.com/api-keys).
-3. Verifica un dominio en Resend (DNS) o usa `onboarding@resend.dev` solo para pruebas.
-4. Copia `.env.example` a `.env.local` y completa:
+1. Activa la verificación en 2 pasos en la cuenta de Google.
+2. Crea una **contraseña de aplicación** en [myaccount.google.com/apppasswords](https://myaccount.google.com/apppasswords).
+3. Copia `.env.example` a `.env.local` y completa:
 
 ```bash
-RESEND_API_KEY=re_tu_api_key
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=465
+SMTP_USER=santiagogf135@gmail.com
+SMTP_PASSWORD=xxxxxxxxxxxxxxxx
 CONTACT_TO_EMAIL=santiagogf135@gmail.com
-CONTACT_FROM_EMAIL="Portafolio <hola@tu-dominio-verificado.com>"
+CONTACT_FROM_EMAIL="Portafolio <santiagogf135@gmail.com>"
 NEXT_PUBLIC_SITE_URL=http://localhost:3000
 ```
 
-5. Reinicia `npm run dev`.
-6. Prueba desde `/es#contact` y `/en#contact`.
+4. Reinicia `npm run dev`.
+5. Prueba desde `/es#contact` y `/en#contact`.
 
 Notas:
 
-- `onboarding@resend.dev` solo entrega al correo dueño de la cuenta de Resend. Para producción verifica tu dominio y usa un remitente de ese dominio.
+- Google muestra la contraseña de aplicación con espacios; el código los elimina, pero puedes guardarla sin espacios.
+- Gmail permite unos 500 destinatarios por día. Para un portafolio es suficiente; si algún día necesitas más volumen o un remitente con dominio propio, se puede migrar a Resend u otro proveedor.
 - Si faltan variables, el Route Handler responde `503` y el cliente muestra un error genérico; el detalle queda en el log del servidor.
 - El rate limit es en memoria: en Vercel cada instancia serverless tiene su propia memoria. Frena abuso casual, pero no es un limitador distribuido. Para algo más estricto, usa un store compartido (Redis/Upstash) en una siguiente iteración.
-- Nunca pongas la API key en el código ni en `NEXT_PUBLIC_*`.
-- El envío real no se ejecutó en este entorno porque no hay una API key configurada; la ruta y todos los estados están implementados.
+- Nunca pongas la contraseña en el código ni en `NEXT_PUBLIC_*`.
+- `CONTACT_FROM_EMAIL` debe usar la misma cuenta que `SMTP_USER`; Gmail reescribe el remitente si no coincide.
 
 ## Agregar un proyecto
 
@@ -283,7 +287,10 @@ No se ejecutó el despliegue desde este entorno. Pasos:
    - Install Command: `npm install`
    - Root Directory: la raíz del repo (si el proyecto está en una subcarpeta, selecciónala).
 4. En **Environment Variables**, agrega para Production, Preview y Development:
-   - `RESEND_API_KEY`
+   - `SMTP_HOST` (`smtp.gmail.com`)
+   - `SMTP_PORT` (`465`)
+   - `SMTP_USER`
+   - `SMTP_PASSWORD` (contraseña de aplicación)
    - `CONTACT_TO_EMAIL`
    - `CONTACT_FROM_EMAIL`
    - `NEXT_PUBLIC_SITE_URL` (el dominio final, por ejemplo `https://tu-dominio.com`)
@@ -296,7 +303,7 @@ No se ejecutó el despliegue desde este entorno. Pasos:
    - `/es/no-existe` y `/foo.bar` devuelven `404` con la página de error ya renderizada en el HTML (sin JavaScript).
 7. Agrega el dominio personalizado en Vercel y configura el DNS.
 8. Si cambias el dominio o `NEXT_PUBLIC_SITE_URL`, **vuelve a desplegar**: la metadata, el sitemap y las canónicas se generan en build time.
-9. Para enviar desde tu dominio, verifica ese dominio en Resend y actualiza `CONTACT_FROM_EMAIL`.
+9. Si más adelante cambias de proveedor de correo (por ejemplo a Resend con un dominio propio), actualiza el Route Handler y las variables de entorno.
 
 No se requiere `vercel.json`.
 
@@ -320,10 +327,8 @@ No se requiere `vercel.json`.
 
 ### Configuración
 
-- [ ] `RESEND_API_KEY` en `.env.local` y en Vercel.
-- [ ] `CONTACT_FROM_EMAIL` con un remitente verificado en Resend para producción.
+- [ ] Variables `SMTP_*`, `CONTACT_TO_EMAIL` y `CONTACT_FROM_EMAIL` en Vercel.
 - [ ] `NEXT_PUBLIC_SITE_URL` con el dominio final.
-- [ ] Verificar el dominio en Resend (DNS) si vas a enviar desde él.
 
 ## Verificación final
 
@@ -338,7 +343,7 @@ No se requiere `vercel.json`.
 - [x] Sin texto visible hardcodeado en componentes (salvo claves de código y la marca).
 - [x] Sin datos inventados: empresas, fechas, links y nivel de inglés están marcados como `[TODO]`.
 - [x] Lighthouse: 96–99 / 100 / 100 / 100.
-- [x] Envío real con Resend pendiente de configurar la API key (no se envió correo desde este entorno).
+- [x] Envío real por Gmail SMTP probado desde la API y desde el formulario (2 correos).
 - [x] Despliegue en Vercel **no ejecutado**.
 
 ## Contacto

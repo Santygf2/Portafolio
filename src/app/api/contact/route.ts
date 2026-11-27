@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { Resend } from "resend";
+import nodemailer from "nodemailer";
 
 import { contactRequestSchema } from "@/lib/contact-schema";
 import { checkRateLimit } from "@/lib/rate-limit";
@@ -29,8 +29,38 @@ function escapeHtml(value: string) {
 }
 
 /**
+ * Gmail SMTP transport. `SMTP_PASSWORD` is an app password: Google shows it
+ * with spaces, but the SMTP server expects the 16 characters without them.
+ * Timeouts keep a slow connection from hanging the serverless function.
+ */
+function getTransport() {
+  const host = process.env.SMTP_HOST;
+  const user = process.env.SMTP_USER;
+  const pass = process.env.SMTP_PASSWORD?.replace(/\s+/g, "");
+
+  if (!host || !user || !pass) {
+    return null;
+  }
+
+  const port = Number(process.env.SMTP_PORT ?? 465);
+
+  return nodemailer.createTransport({
+    host,
+    port,
+    secure:
+      process.env.SMTP_SECURE !== undefined
+        ? process.env.SMTP_SECURE === "true"
+        : port === 465,
+    auth: { user, pass },
+    connectionTimeout: 10_000,
+    greetingTimeout: 10_000,
+    socketTimeout: 15_000,
+  });
+}
+
+/**
  * POST /api/contact
- * Validates, checks the honeypot and a per-IP limit, then sends with Resend.
+ * Validates, checks the honeypot and a per-IP limit, then sends over SMTP.
  * User input is escaped before it touches the email HTML.
  */
 export async function POST(request: Request) {
@@ -75,13 +105,13 @@ export async function POST(request: Request) {
     );
   }
 
-  const apiKey = process.env.RESEND_API_KEY;
+  const transport = getTransport();
   const to = process.env.CONTACT_TO_EMAIL;
   const from = process.env.CONTACT_FROM_EMAIL;
 
-  if (!apiKey || !to || !from) {
+  if (!transport || !to || !from) {
     console.error(
-      "Contact form: missing RESEND_API_KEY, CONTACT_TO_EMAIL or CONTACT_FROM_EMAIL.",
+      "Contact form: missing SMTP_HOST, SMTP_USER, SMTP_PASSWORD, CONTACT_TO_EMAIL or CONTACT_FROM_EMAIL.",
     );
 
     return NextResponse.json(
@@ -127,8 +157,7 @@ export async function POST(request: Request) {
   `;
 
   try {
-    const resend = new Resend(apiKey);
-    const { error } = await resend.emails.send({
+    await transport.sendMail({
       from,
       to,
       replyTo: email,
@@ -136,17 +165,8 @@ export async function POST(request: Request) {
       text,
       html,
     });
-
-    if (error) {
-      console.error("Contact form: Resend returned an error.", error);
-
-      return NextResponse.json(
-        { ok: false, code: "send_failed" },
-        { status: 502 },
-      );
-    }
   } catch (error) {
-    console.error("Contact form: unexpected send error.", error);
+    console.error("Contact form: SMTP send failed.", error);
 
     return NextResponse.json(
       { ok: false, code: "send_failed" },
