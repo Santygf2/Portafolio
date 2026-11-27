@@ -1,16 +1,14 @@
-import { TODO } from "@/lib/placeholders";
-
 export type ProjectVersionId = string;
 
 export type ProjectVersion = {
   id: ProjectVersionId;
   /** Technologies shown as pills. No database is listed: it was not specified. */
   stack: string[];
-  /** [TODO] until a real URL exists. */
+  /** Repository URL. Use `TODO` only when the link is genuinely unknown. */
   repoUrl: string;
-  /** [TODO] until a real URL exists. */
+  /** Live demo URL. Use `TODO` only when the link is genuinely unknown. */
   demoUrl: string;
-  /** Placeholder SVG mockup. Replace with a real screenshot in /public/projects. */
+  /** Screenshot or mockup served from /public/projects. */
   image: string;
 };
 
@@ -34,22 +32,22 @@ export const projects: Project[] = [
       {
         id: "node",
         stack: ["Node.js", "Express", "JavaScript", "HTML", "CSS"],
-        repoUrl: TODO,
-        demoUrl: TODO,
+        repoUrl: "https://github.com/Cuidartesk/CuidArte",
+        demoUrl: "https://cuid-arte-rust.vercel.app/",
         image: "/projects/cuidarte-node.svg",
       },
       {
         id: "django",
         stack: ["Python", "Django", "JavaScript", "HTML", "CSS"],
-        repoUrl: TODO,
-        demoUrl: TODO,
+        repoUrl: "https://github.com/Santygf2/CuidArte",
+        demoUrl: "https://cuid-arte-gamma.vercel.app/",
         image: "/projects/cuidarte-django.svg",
       },
       {
         id: "flutter",
         stack: ["Flutter"],
-        repoUrl: TODO,
-        demoUrl: TODO,
+        repoUrl: "https://github.com/Santygf2/CuidArte_Flutter",
+        demoUrl: "https://cuidarte-flutter.vercel.app/",
         image: "/projects/cuidarte-flutter.svg",
       },
     ],

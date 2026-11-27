@@ -159,9 +159,11 @@ export function ProjectShowcase({ project }: ProjectShowcaseProps) {
                   className="h-auto w-full"
                 />
               </div>
-              <p className="mt-3 font-mono text-[0.625rem] leading-relaxed text-muted">
-                {tProjects("mockupNotice")}
-              </p>
+              {active.image.endsWith(".svg") ? (
+                <p className="mt-3 font-mono text-[0.625rem] leading-relaxed text-muted">
+                  {tProjects("mockupNotice")}
+                </p>
+              ) : null}
             </div>
 
             <div className="lg:col-span-5">

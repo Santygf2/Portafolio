@@ -35,11 +35,12 @@ export function Experience() {
         ? ({ day: "2-digit", month: "short", year: "numeric" } as const)
         : ({ month: "short", year: "numeric" } as const);
 
-    const start = format.dateTime(
-      new Date(`${period.start}T12:00:00`),
-      options,
-    );
-    const end = format.dateTime(new Date(`${period.end}T12:00:00`), options);
+    // Accept both "YYYY-MM-DD" and "YYYY-MM"; the second form assumes day 1.
+    const toDate = (value: string) =>
+      new Date(`${value.length === 7 ? `${value}-01` : value}T12:00:00`);
+
+    const start = format.dateTime(toDate(period.start), options);
+    const end = format.dateTime(toDate(period.end), options);
 
     return `${start} — ${end}`;
   }

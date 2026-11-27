@@ -304,18 +304,18 @@ No se requiere `vercel.json`.
 
 ### Datos
 
-- [ ] **Repositorios de CuidArte** (3): `src/data/projects.ts` → `repoUrl` de `node`, `django` y `flutter`.
-- [ ] **Demos de CuidArte** (3): `src/data/projects.ts` → `demoUrl` de las tres versiones.
+- [x] **Repositorios de CuidArte** (3): `src/data/projects.ts` → `repoUrl` de `node`, `django` y `flutter`.
+- [x] **Demos de CuidArte** (3): `src/data/projects.ts` → `demoUrl` de las tres versiones.
 - [ ] **Empresa de prácticas**: `src/data/experience.ts` → `organization` del item `practices`.
-- [ ] **Empresa de ropa**: `src/data/experience.ts` → `organization` del item `clothing`.
-- [ ] **Fechas de la empresa de ropa**: `src/data/experience.ts` → `period` del item `clothing`.
-- [ ] **Empresa de colchones**: `src/data/experience.ts` → `organization` del item `mattress`.
-- [ ] **Fechas de la empresa de colchones**: `src/data/experience.ts` → `period` del item `mattress`.
-- [ ] **Nivel de inglés**: `messages/es.json` y `messages/en.json` → `About.facts.languagesValue`.
+- [x] **Empresa de ropa**: `src/data/experience.ts` → `organization` del item `clothing` (Estilo Único).
+- [x] **Fechas de la empresa de ropa**: `src/data/experience.ts` → `period` del item `clothing` (feb 2024 – nov 2024).
+- [x] **Empresa de colchones**: `src/data/experience.ts` → `organization` del item `mattress` (Colchones Primavera).
+- [x] **Fechas de la empresa de colchones**: `src/data/experience.ts` → `period` del item `mattress` (nov 2022 – sept 2023).
+- [x] **Nivel de inglés**: `messages/es.json` y `messages/en.json` → `About.facts.languagesValue` (B1).
 
 ### Assets
 
-- [ ] Reemplazar los tres mockups de `public/projects/cuidarte-*.svg` por capturas reales (mantén las rutas o actualiza `image` en `src/data/projects.ts`).
+- [ ] Reemplazar los tres mockups de `public/projects/cuidarte-*.svg` por capturas reales de **1200 × 800 px (3:2)** en `public/projects/` (PNG o JPG). El aviso de “mockups” desaparece solo cuando la imagen deja de ser `.svg`.
 - [ ] Si agregas proyectos, añade sus imágenes en `public/projects/`.
 
 ### Configuración

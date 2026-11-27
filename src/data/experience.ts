@@ -44,13 +44,13 @@ export const timeline: TimelineItem[] = [
   {
     id: "clothing",
     kind: "work",
-    organization: TODO,
-    period: TODO,
+    organization: "Estilo Único",
+    period: { start: "2024-02-01", end: "2024-11-30", precision: "month" },
   },
   {
     id: "mattress",
     kind: "work",
-    organization: TODO,
-    period: TODO,
+    organization: "Colchones Primavera",
+    period: { start: "2022-11-01", end: "2023-09-30", precision: "month" },
   },
 ];
