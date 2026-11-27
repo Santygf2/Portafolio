@@ -121,7 +121,6 @@
     "demo": "Demo",
     "featured": "Proyecto destacado",
     "pendingLink": "Enlace pendiente",
-    "mockupNotice": "Los mockups son visuales de referencia; las capturas reales están pendientes.",
     "items": {
       "cuidarte": {
         "tagline": "Cuidadores certificados y suministros médicos en un solo lugar.",
@@ -135,7 +134,7 @@
               "Búsqueda de cuidadores certificados",
               "Compra de suministros médicos"
             ],
-            "imageAlt": "Mockup de la versión web de CuidArte construida con Node.js y Express"
+            "imageAlt": "Captura de la versión web de CuidArte construida con Node.js y Express"
           },
           "django": {
             "tab": "Django",
@@ -145,7 +144,7 @@
               "Segunda implementación web",
               "Backend con Django y Python"
             ],
-            "imageAlt": "Mockup de la versión web de CuidArte construida con Django"
+            "imageAlt": "Captura de la versión web de CuidArte construida con Django"
           },
           "flutter": {
             "tab": "Flutter",
@@ -155,7 +154,7 @@
               "Versión móvil de la plataforma",
               "Interfaz adaptada a pantallas pequeñas"
             ],
-            "imageAlt": "Mockup de la versión móvil de CuidArte construida con Flutter"
+            "imageAlt": "Captura de la versión móvil de CuidArte construida con Flutter"
           }
         }
       }
@@ -174,7 +173,7 @@
     "items": {
       "practices": {
         "role": "Prácticas profesionales",
-        "description": "Prácticas de la etapa productiva del programa.",
+        "description": "Prácticas de la etapa productiva en Tecnoparque SENA, sede Medellín.",
         "tags": ["Prácticas", "Etapa productiva"]
       },
       "sena": {

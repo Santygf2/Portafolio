@@ -67,7 +67,7 @@ Copia `.env.example` a `.env.local`. **Nunca subas `.env.local`.**
 ├── messages/
 │   ├── es.json                 # Todos los textos visibles en español
 │   └── en.json                 # Todos los textos visibles en inglés
-├── public/projects/            # Mockups SVG de CuidArte (reemplazables)
+├── public/projects/            # Capturas reales de CuidArte (1160×692)
 ├── src/
 │   ├── app/
 │   │   ├── [locale]/
@@ -190,13 +190,13 @@ La UI es genérica: se alimenta del array `projects` y de las claves de mensajes
       stack: ["Next.js", "TypeScript"],
       repoUrl: "https://github.com/tu-usuario/mi-proyecto",
       demoUrl: "https://mi-proyecto.com",
-      image: "/projects/mi-proyecto.svg",
+      image: "/projects/mi-proyecto.png",
     },
   ],
 }
 ```
 
-2. Agrega una imagen en `public/projects/`. Los mockups actuales son 1200×800; usa esa proporción para evitar saltos.
+2. Agrega una imagen en `public/projects/` con proporción **1160 × 692** (la que usa la tarjeta) para evitar saltos de layout.
 3. Agrega los textos en **ambos** archivos de mensajes, debajo de `Projects.items`:
 
 ```json
@@ -241,7 +241,7 @@ La UI es genérica: se alimenta del array `projects` y de las claves de mensajes
 - **Tailwind v4 es CSS-first**: no hay `tailwind.config.ts`. Los tokens están en `src/app/globals.css` dentro de `@theme inline`, y los valores de tema en `:root` / `.dark`.
 - Cambia los colores en `:root` (claro) y `.dark` (oscuro). Mantén el contraste AA; el turquesa claro es decorativo y no debe usarse para texto pequeño.
 - Las fuentes se cargan con `next/font/google` en el layout, con `display: "swap"`.
-- Los mockups SVG son placeholders. Reemplázalos por capturas reales manteniendo las rutas de `src/data/projects.ts`. Los SVG se sirven sin optimizar; si usas PNG/JPG, `next/image` las optimiza automáticamente.
+- Las capturas de CuidArte viven en `public/projects/` a 1160 × 692 px; `next/image` genera los tamaños y formatos modernos. Para la versión Flutter, la captura móvil se compuso en un marco de teléfono con el fondo de la marca.
 
 ## SEO
 
@@ -306,7 +306,7 @@ No se requiere `vercel.json`.
 
 - [x] **Repositorios de CuidArte** (3): `src/data/projects.ts` → `repoUrl` de `node`, `django` y `flutter`.
 - [x] **Demos de CuidArte** (3): `src/data/projects.ts` → `demoUrl` de las tres versiones.
-- [ ] **Empresa de prácticas**: `src/data/experience.ts` → `organization` del item `practices`.
+- [x] **Empresa de prácticas**: `src/data/experience.ts` → `organization` del item `practices` (Distrito Oriental SAS, prácticas en Tecnoparque SENA, sede Medellín).
 - [x] **Empresa de ropa**: `src/data/experience.ts` → `organization` del item `clothing` (Estilo Único).
 - [x] **Fechas de la empresa de ropa**: `src/data/experience.ts` → `period` del item `clothing` (feb 2024 – nov 2024).
 - [x] **Empresa de colchones**: `src/data/experience.ts` → `organization` del item `mattress` (Colchones Primavera).
@@ -315,8 +315,8 @@ No se requiere `vercel.json`.
 
 ### Assets
 
-- [ ] Reemplazar los tres mockups de `public/projects/cuidarte-*.svg` por capturas reales de **1200 × 800 px (3:2)** en `public/projects/` (PNG o JPG). El aviso de “mockups” desaparece solo cuando la imagen deja de ser `.svg`.
-- [ ] Si agregas proyectos, añade sus imágenes en `public/projects/`.
+- [x] Capturas reales de las tres versiones en `public/projects/` a **1160 × 692 px** (PNG). La versión Flutter va compuesta en un marco de teléfono.
+- [ ] Si agregas proyectos, añade sus imágenes con la misma proporción en `public/projects/`.
 
 ### Configuración
 

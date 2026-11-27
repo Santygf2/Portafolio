@@ -152,18 +152,12 @@ export function ProjectShowcase({ project }: ProjectShowcaseProps) {
                 <Image
                   src={active.image}
                   alt={t(`versions.${active.id}.imageAlt`)}
-                  width={1200}
-                  height={800}
-                  unoptimized={active.image.endsWith(".svg")}
+                  width={1160}
+                  height={692}
                   sizes="(min-width: 1024px) 58vw, 100vw"
                   className="h-auto w-full"
                 />
               </div>
-              {active.image.endsWith(".svg") ? (
-                <p className="mt-3 font-mono text-[0.625rem] leading-relaxed text-muted">
-                  {tProjects("mockupNotice")}
-                </p>
-              ) : null}
             </div>
 
             <div className="lg:col-span-5">

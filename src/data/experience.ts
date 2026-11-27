@@ -32,7 +32,7 @@ export const timeline: TimelineItem[] = [
   {
     id: "practices",
     kind: "education",
-    organization: TODO,
+    organization: "Distrito Oriental SAS",
     period: { start: "2026-11-11", end: "2027-05-20", precision: "day" },
   },
   {

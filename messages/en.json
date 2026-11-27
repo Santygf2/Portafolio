@@ -121,7 +121,6 @@
     "demo": "Demo",
     "featured": "Featured project",
     "pendingLink": "Link pending",
-    "mockupNotice": "Mockups are visual references; real screenshots are pending.",
     "items": {
       "cuidarte": {
         "tagline": "Certified caregivers and medical supplies in one place.",
@@ -135,7 +134,7 @@
               "Search for certified caregivers",
               "Purchase of medical supplies"
             ],
-            "imageAlt": "Mockup of the CuidArte web version built with Node.js and Express"
+            "imageAlt": "Screenshot of the CuidArte web version built with Node.js and Express"
           },
           "django": {
             "tab": "Django",
@@ -145,7 +144,7 @@
               "Second web implementation",
               "Backend with Django and Python"
             ],
-            "imageAlt": "Mockup of the CuidArte web version built with Django"
+            "imageAlt": "Screenshot of the CuidArte web version built with Django"
           },
           "flutter": {
             "tab": "Flutter",
@@ -155,7 +154,7 @@
               "Mobile version of the platform",
               "Interface adapted to small screens"
             ],
-            "imageAlt": "Mockup of the CuidArte mobile version built with Flutter"
+            "imageAlt": "Screenshot of the CuidArte mobile version built with Flutter"
           }
         }
       }
@@ -174,7 +173,7 @@
     "items": {
       "practices": {
         "role": "Professional internship",
-        "description": "Internship for the practical stage of the program.",
+        "description": "Internship for the practical stage at Tecnoparque SENA, Medellín.",
         "tags": ["Internship", "Practical stage"]
       },
       "sena": {
