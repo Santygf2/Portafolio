@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Sora } from "next/font/google";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -10,30 +9,10 @@ import { profile } from "@/data/profile";
 import { skillGroups } from "@/data/skills";
 import { socialLinks } from "@/data/social";
 import { routing } from "@/i18n/routing";
+import { fontVariables } from "@/lib/fonts";
 import { getSiteUrl } from "@/lib/site";
 
 import "../globals.css";
-
-const sora = Sora({
-  subsets: ["latin"],
-  weight: ["600", "700"],
-  variable: "--font-sora",
-  display: "swap",
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const jetBrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-jetbrains-mono",
-  display: "swap",
-});
 
 type LocaleLayoutProps = {
   children: React.ReactNode;
@@ -65,12 +44,6 @@ export async function generateMetadata({
   const siteUrl = getSiteUrl();
   const ogLocale = locale === "es" ? "es_CO" : "en_US";
   const alternateLocale = locale === "es" ? ["en_US"] : ["es_CO"];
-  const ogImage = {
-    url: `/${locale}/opengraph-image`,
-    width: 1200,
-    height: 630,
-    alt: t("ogImageAlt"),
-  };
 
   return {
     metadataBase: new URL(siteUrl),
@@ -95,13 +68,11 @@ export async function generateMetadata({
       siteName: profile.name,
       title: t("title"),
       description: t("description"),
-      images: [ogImage],
     },
     twitter: {
       card: "summary_large_image",
       title: t("title"),
       description: t("description"),
-      images: [ogImage],
     },
     robots: {
       index: true,
@@ -139,7 +110,7 @@ export default async function LocaleLayout({
     description: tMeta("description"),
     email: profile.email,
     url: `${siteUrl}/${locale}`,
-    image: `${siteUrl}/${locale}/opengraph-image`,
+    image: `${siteUrl}/${locale}/opengraph-image/default`,
     address: {
       "@type": "PostalAddress",
       addressLocality: profile.location.city,
@@ -163,7 +134,7 @@ export default async function LocaleLayout({
     <html
       lang={locale}
       suppressHydrationWarning
-      className={`${sora.variable} ${inter.variable} ${jetBrainsMono.variable}`}
+      className={fontVariables}
     >
       <body className="min-h-dvh bg-canvas font-sans text-fg antialiased">
         <a href="#main-content" className="skip-link">

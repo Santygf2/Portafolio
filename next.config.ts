@@ -12,6 +12,14 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   /*
+   * The root layout lives in the dynamic `[locale]` segment, so Next.js cannot
+   * compose a global 404 from it. `global-not-found.tsx` handles every URL that
+   * matches no route at all (e.g. `/fr`, `/foo.bar`).
+   */
+  experimental: {
+    globalNotFound: true,
+  },
+  /*
    * Tailwind CSS v4 runs through Turbopack directly. There is no
    * tailwind.config.ts: design tokens live in src/app/globals.css.
    */

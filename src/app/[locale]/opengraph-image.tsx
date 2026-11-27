@@ -5,8 +5,6 @@ import { getTranslations } from "next-intl/server";
 import { profile } from "@/data/profile";
 import { routing } from "@/i18n/routing";
 
-export const alt = "Santiago Grajales Franco — Full Stack Developer";
-
 export const size = {
   width: 1200,
   height: 630,
@@ -16,6 +14,36 @@ export const contentType = "image/png";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
+}
+
+/**
+ * The `alt` export is static, which made `/es` advertise an English alt text.
+ * Generating the metadata from the route params keeps the alt in the visitor's
+ * language.
+ */
+export async function generateImageMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  const currentLocale = hasLocale(routing.locales, locale)
+    ? locale
+    : routing.defaultLocale;
+
+  const t = await getTranslations({
+    locale: currentLocale,
+    namespace: "Metadata",
+  });
+
+  return [
+    {
+      id: "default",
+      alt: t("ogImageAlt"),
+      size,
+      contentType,
+    },
+  ];
 }
 
 export default async function OpengraphImage({

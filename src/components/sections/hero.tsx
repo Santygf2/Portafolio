@@ -188,7 +188,13 @@ export function Hero() {
                       {"  "}
                       <CodeKey>openToWork</CodeKey>
                       <CodePunct>:</CodePunct>{" "}
-                      <span className="text-accent">true</span>
+                      <span
+                        className={
+                          terminal.openToWork ? "text-accent" : "text-muted"
+                        }
+                      >
+                        {terminal.openToWork ? "true" : "false"}
+                      </span>
                       <CodePunct>,</CodePunct>
                       {"\n"}
                       <CodePunct>{"}"}</CodePunct>

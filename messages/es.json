@@ -7,7 +7,6 @@
   },
   "Common": {
     "learning": "Aprendiendo",
-    "todo": "[TODO]",
     "theme": {
       "label": "Tema",
       "light": "Tema claro",
@@ -166,7 +165,6 @@
     "eyebrow": "Trayectoria",
     "title": "Formación y experiencia",
     "description": "Mi recorrido entre el software y el trabajo operativo. Ambos me han aportado disciplina, detalle y trato con personas.",
-    "timelineLabel": "Línea de tiempo de formación y experiencia",
     "groups": {
       "education": "Formación",
       "work": "Experiencia laboral"

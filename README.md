@@ -74,9 +74,9 @@ Copia `.env.example` a `.env.local`. **Nunca subas `.env.local`.**
 │   │   │   ├── layout.tsx      # html/body, fuentes, metadata, JSON-LD
 │   │   │   ├── page.tsx        # Composición de la página
 │   │   │   ├── opengraph-image.tsx
-│   │   │   ├── not-found.tsx
-│   │   │   └── [...rest]/page.tsx
+│   │   │   └── not-found.tsx
 │   │   ├── api/contact/route.ts
+│   │   ├── global-not-found.tsx  # 404 de URLs sin ruta (sin layout raíz)
 │   │   ├── globals.css         # Tokens y estilos base
 │   │   ├── icon.svg
 │   │   ├── robots.ts
@@ -95,7 +95,7 @@ Copia `.env.example` a `.env.local`. **Nunca subas `.env.local`.**
 │   │   ├── experience.ts
 │   │   └── social.ts
 │   ├── i18n/                   # Routing, navegación y mensajes
-│   ├── lib/                    # Utilidades, zod, rate limit, URL del sitio
+│   ├── lib/                    # Utilidades, zod, rate limit, fuentes, URL del sitio
 │   └── proxy.ts                # Middleware de locales (Next 16)
 ├── .env.example
 ├── next.config.ts
@@ -246,10 +246,10 @@ La UI es genérica: se alimenta del array `projects` y de las claves de mensajes
 ## SEO
 
 - Metadata por idioma con canonical, `hreflang` (`es`, `en`, `x-default`), Open Graph y Twitter Card.
-- Imagen OG generada con `ImageResponse`, estática por locale, en `/es/opengraph-image` y `/en/opengraph-image`.
+- Imagen OG generada con `ImageResponse`, estática por locale, en `/es/opengraph-image/default` y `/en/opengraph-image/default`. El texto alternativo se genera desde `generateImageMetadata`, así que respeta el idioma.
 - JSON-LD `Person` con nombre, puesto, email, ubicación, SENA, GitHub/GitLab y tecnologías.
 - `sitemap.xml` y `robots.txt` generados desde `NEXT_PUBLIC_SITE_URL`.
-- 404 localizado en `/es/...` y `/en/...`.
+- 404 con HTML renderizado en el servidor: `global-not-found.tsx` cubre cualquier URL sin ruta (incluido `/foo.bar`) y devuelve `404` con `<h1>`, título y `noindex`.
 - Icono propio en `src/app/icon.svg`.
 
 ## Accesibilidad y rendimiento
@@ -292,8 +292,8 @@ No se ejecutó el despliegue desde este entorno. Pasos:
    - `/` redirige a `/es`.
    - `/es` y `/en` cargan completos.
    - `/api/contact` responde (prueba el formulario).
-   - `/sitemap.xml`, `/robots.txt`, `/es/opengraph-image` y `/en/opengraph-image`.
-   - `/es/no-existe` muestra el 404 localizado.
+   - `/sitemap.xml`, `/robots.txt`, `/es/opengraph-image/default` y `/en/opengraph-image/default`.
+   - `/es/no-existe` y `/foo.bar` devuelven `404` con la página de error ya renderizada en el HTML (sin JavaScript).
 7. Agrega el dominio personalizado en Vercel y configura el DNS.
 8. Si cambias el dominio o `NEXT_PUBLIC_SITE_URL`, **vuelve a desplegar**: la metadata, el sitemap y las canónicas se generan en build time.
 9. Para enviar desde tu dominio, verifica ese dominio en Resend y actualiza `CONTACT_FROM_EMAIL`.
@@ -333,7 +333,8 @@ No se requiere `vercel.json`.
 - [x] ES/EN, tema claro/oscuro/sistema y selector de idioma conservando el ancla.
 - [x] Responsive en 360 px, 768 px y 1280 px.
 - [x] Formulario: validación, honeypot, rate limit y estados de carga/éxito/error.
-- [x] `prefers-reduced-motion` respetado en CSS y JS.
+- [x] `prefers-reduced-motion` respetado en CSS y JS, sin errores de hidratación.
+- [x] `404` renderizado en el servidor: `/es/no-existe`, `/es/fr` y `/foo.bar` devuelven `404` con `<h1>`, título y `noindex` en el HTML inicial.
 - [x] Sin texto visible hardcodeado en componentes (salvo claves de código y la marca).
 - [x] Sin datos inventados: empresas, fechas, links y nivel de inglés están marcados como `[TODO]`.
 - [x] Lighthouse: 96–99 / 100 / 100 / 100.

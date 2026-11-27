@@ -20,6 +20,21 @@ type Status = "idle" | "submitting" | "success" | "error" | "rateLimited";
 const inputClasses =
   "mt-2 h-11 w-full rounded-control border border-line bg-canvas/40 px-3.5 text-sm text-fg transition-colors placeholder:text-muted focus:border-accent aria-invalid:border-red-500/70";
 
+/**
+ * Visible asterisk plus a screen-reader-only "required" hint, so the field is
+ * not announced as required only through the `required` attribute.
+ */
+function RequiredMark({ label }: { label: string }) {
+  return (
+    <>
+      <span aria-hidden="true" className="text-accent">
+        *
+      </span>
+      <span className="sr-only"> {label}</span>
+    </>
+  );
+}
+
 export function ContactForm() {
   const t = useTranslations("Contact");
   const locale = useLocale();
@@ -157,9 +172,7 @@ export function ContactForm() {
               className="font-mono text-[0.625rem] tracking-[0.16em] text-muted uppercase"
             >
               {t("form.name")}{" "}
-              <span aria-hidden="true" className="text-accent">
-                *
-              </span>
+              <RequiredMark label={t("form.required")} />
             </label>
             <input
               id="contact-name"
@@ -190,9 +203,7 @@ export function ContactForm() {
               className="font-mono text-[0.625rem] tracking-[0.16em] text-muted uppercase"
             >
               {t("form.email")}{" "}
-              <span aria-hidden="true" className="text-accent">
-                *
-              </span>
+              <RequiredMark label={t("form.required")} />
             </label>
             <input
               id="contact-email"
@@ -227,9 +238,7 @@ export function ContactForm() {
               className="font-mono text-[0.625rem] tracking-[0.16em] text-muted uppercase"
             >
               {t("form.message")}{" "}
-              <span aria-hidden="true" className="text-accent">
-                *
-              </span>
+              <RequiredMark label={t("form.required")} />
             </label>
             <textarea
               id="contact-message"

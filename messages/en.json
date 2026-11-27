@@ -7,7 +7,6 @@
   },
   "Common": {
     "learning": "Learning",
-    "todo": "[TODO]",
     "theme": {
       "label": "Theme",
       "light": "Light theme",
@@ -166,7 +165,6 @@
     "eyebrow": "Experience",
     "title": "Education and experience",
     "description": "My path between software and operational work. Both have taught me discipline, attention to detail, and how to work with people.",
-    "timelineLabel": "Education and experience timeline",
     "groups": {
       "education": "Education",
       "work": "Work experience"
